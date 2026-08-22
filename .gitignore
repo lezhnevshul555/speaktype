@@ -1,0 +1,60 @@
+# =========================
+# Python & Virtual Environments
+# =========================
+venv/
+env/
+.venv/
+*/venv/
+*/env/
+*/.venv/
+
+# =========================
+# Byte-compiled / optimized / cache files
+# =========================
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+*.cpython-*.pyc
+
+# =========================
+# Model Weights & Huge HuggingFace Cache (>100MB)
+# =========================
+.cache/
+project/.cache/
+*/.cache/
+*.onnx
+*.bin
+*.pt
+*.safetensors
+
+# =========================
+# Temporary Audio & Logs
+# =========================
+*.wav
+*.mp3
+*.ogg
+*.flac
+.speaktype.pid
+*.log
+.tmp/
+
+# =========================
+# Build & Installer Artifacts
+# =========================
+build/
+dist/
+*.spec
+*.egg-info/
+
+# =========================
+# IDEs & System Files
+# =========================
+.idea/
+.vscode/
+.vs/
+*.swp
+*.swo
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store

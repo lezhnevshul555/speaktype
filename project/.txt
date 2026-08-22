@@ -1,0 +1,6 @@
+git init
+git add .
+git commit -m "feat: Initial release of SpeakType with GigaAM ONNX engine, audio preprocessing and custom dictionary"
+git branch -M main
+git remote add origin https://github.com/lezhnevshul555/speaktype.git
+git push -u origin main
