@@ -22,7 +22,7 @@ if exist "%~dp0venv\Scripts\python.exe" (
     if %errorlevel% equ 0 (
         echo [OK] Локальное окружение venv готово к работе.
         echo Запуск SpeakType...
-        "%~dp0venv\Scripts\python.exe" -m src.voice_input.main
+        start "" /min "%~dp0venv\Scripts\pythonw.exe" -m src.voice_input.main
         goto :END
     )
 )
@@ -67,9 +67,6 @@ echo Установка необходимых библиотек из requireme
 
 echo.
 echo [OK] Окружение успешно настроено! Запуск SpeakType...
-"%~dp0venv\Scripts\python.exe" -m src.voice_input.main
+start "" /min "%~dp0venv\Scripts\pythonw.exe" -m src.voice_input.main
 
 :END
-echo.
-echo Приложение завершило работу.
-pause
