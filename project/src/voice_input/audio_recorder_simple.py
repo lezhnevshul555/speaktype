@@ -152,26 +152,15 @@ class AudioRecorder:
         self._show_ready_notification()
 
     def _show_ready_notification(self):
-        """Show system ready notification after warmup completion, only if network is available."""
+        """Show system ready notification after warmup completion."""
         try:
-            # Check network status before showing notification
-            from .network_monitor import NetworkMonitor
-            
-            # Create temporary network monitor for quick check
-            temp_monitor = NetworkMonitor()
-            network_available = temp_monitor._check_connectivity()
-            
-            if not network_available:
-                logging.info("Network unavailable - skipping ready notification")
-                return
-            
             from plyer import notification
             notification.notify(
                 title="SpeakType",
-                message="🎤 SpeakType Ready - Hold Right Ctrl to record",
-                timeout=5
+                message="🎤 SpeakType готов к работе (Зажмите Right Ctrl)",
+                timeout=4
             )
-            logging.info("Ready notification sent (network available)")
+            logging.info("Ready notification sent")
         except Exception as e:
             logging.warning(f"Could not show notification: {e}")
 

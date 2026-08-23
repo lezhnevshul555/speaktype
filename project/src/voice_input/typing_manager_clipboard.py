@@ -4,17 +4,21 @@ import logging
 import time
 import pyperclip
 import ctypes
+from .layout_helper import switch_to_russian_layout
 
 def type_text_via_clipboard(text):
     """
     Вставляет текст через буфер обмена (Clipboard + Ctrl+V).
-    Работает мгновенно и независимо от текущей раскладки клавиатуры (RU / EN / любая другая).
+    Гарантирует русскую раскладку и работает мгновенно в любых окнах.
     """
     if not text:
         logging.warning("type_text_via_clipboard called with empty text")
         return
         
     try:
+        # Гарантируем русскую раскладку активного окна
+        switch_to_russian_layout()
+        
         # Гарантируем пробел на конце, если это не перевод строки
         insert_text = text if text.endswith('\n') else (text + ' ')
         
@@ -26,7 +30,7 @@ def type_text_via_clipboard(text):
         # 2. Небольшая пауза (50 мс), чтобы клавиша Right Ctrl гарантированно отжалась в ОС
         time.sleep(0.05)
         
-        # 3. Эмуляция нажатия Ctrl+V через Windows API (не зависит от языка ввода)
+        # 3. Эмуляция нажатия Ctrl+V через Windows API
         VK_CONTROL = 0x11
         VK_V = 0x56
         KEYEVENTF_KEYUP = 0x0002
